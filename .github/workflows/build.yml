@@ -1,0 +1,73 @@
+name: Build and Release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: |
+          if [ ! -f gradlew ]; then
+            # Generate gradle wrapper if missing
+            gradle wrapper --gradle-version 8.9
+          fi
+          chmod +x gradlew
+
+      - name: Create local.properties
+        run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Prepare APK
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk release/MyAPI-v1.0.apk
+          ls -la release/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyAPI-v1.0
+          path: release/MyAPI-v1.0.apk
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: MyAPI v1.0
+          body: |
+            **MyAPI** - Local HTTP API bridge for Termux
+
+            - Listens only on `127.0.0.1:8765`
+            - Requires header `X-MyAPI-Token: <token>`
+            - Endpoints: /battery, /device, /storage, /memory, /sensors, /sensor, /wifi, /clipboard, /camera/info, /camera/photo, /ping
+
+            Install the APK, open the app, start the server, copy the token, then use the `myapi` Python script from Termux.
+
+            **Note:** WiFi SSID may show as `<unknown ssid>` because location permission is intentionally not requested.
+            Camera photo uses a brief transparent activity (Android restriction).
+          files: release/MyAPI-v1.0.apk
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
