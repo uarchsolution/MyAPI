@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyAPI</string>
+    <string name="server_running">Server: Running</string>
+    <string name="server_stopped">Server: Stopped</string>
+    <string name="start_server">Start Server</string>
+    <string name="stop_server">Stop Server</string>
+    <string name="copy_token">Copy Token</string>
+    <string name="token_copied">Token copied</string>
+    <string name="auto_start">Start server automatically on boot</string>
+    <string name="notification_title">MyAPI Server</string>
+    <string name="notification_text">Listening on 127.0.0.1:8765</string>
+    <string name="channel_name">MyAPI Service</string>
+    <string name="channel_desc">Keeps the local API server alive</string>
+</resources>

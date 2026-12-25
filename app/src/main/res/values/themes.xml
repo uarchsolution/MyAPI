@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyAPI" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#1D5C42</item>
+        <item name="colorPrimaryVariant">#0F3A28</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#8D6B32</item>
+        <item name="android:statusBarColor">#0F3A28</item>
+    </style>
+</resources>
